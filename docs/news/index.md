@@ -1,6 +1,6 @@
 # Changelog
 
-## statpsych version 2.1.0 (Release date: 2027/01/01)
+## statpsych version 2.1.0 (Release date: 2026/12/xx)
 
 Changes:
 
@@ -40,9 +40,11 @@ Changes:
   - size.ci.prop2.prior – Computes sample size for a two-group
     proportion difference confidence interval using proportion planning
     values from a prior study
-- Modifications:
-  - size.test.slope – updated arguments, takes (alpha, pow, evar, x, es)
-  - test.prop – error in estimate fixed?
+- Changes
+  - size.test.slope – the null hypothesis value is now assumed to be
+    zero and is no longer an input parameter
+  - test.prop – a bug (introduced in version 2.0) in the displayed
+    estimated proportion has been corrected
 
 ## statpsych version 2.0.0 (Release date: 2026/07/15)
 
