@@ -4,7 +4,7 @@
 \alias{size.test.slope}
 \title{Sample size for a test of a slope}
 \usage{
-size.test.slope(alpha, pow, evar, x, slope, h)
+size.test.slope(alpha, pow, evar, x, es)
 }
 \arguments{
 \item{alpha}{alpha level for hypothesis test}
@@ -15,9 +15,7 @@ size.test.slope(alpha, pow, evar, x, slope, h)
 
 \item{x}{vector of x values of the quantitative factor}
 
-\item{slope}{planning value of slope}
-
-\item{h}{null hypothesis value of slope}
+\item{es}{planning value of slope minus null hypothesis value}
 }
 \value{
 Returns the required total sample size
@@ -35,7 +33,7 @@ For more details, see Section 1.25 of Bonett (2021, Volume 2)
 }
 \examples{
 x <- c(2, 5, 8)
-size.test.slope(.05, .9, 31.1, x, .75, 0)
+size.test.slope(.05, .9, 31.1, x, .75)
 
 # Should return:
 # Total sample size

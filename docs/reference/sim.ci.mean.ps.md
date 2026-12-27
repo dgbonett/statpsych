@@ -75,7 +75,7 @@ Returns a 1-row matrix. The columns are:
 ``` r
 sim.ci.mean.ps(.05, 30, 1.5, .7, 4, 5, 1000)
 #>  Coverage Lower Error Upper Error Ave CI Width
-#>     0.939       0.052       0.009    0.7828887
+#>     0.943       0.045       0.012    0.7807294
 
 # Should return (within sampling error):
 # Coverage Lower Error Upper Error Ave CI Width

@@ -1,6 +1,52 @@
 # Changelog
 
+## statpsych version 2.1.0 (Release date: 2027/01/01)
+
+Changes:
+
+- New functions:
+  - trials.ci.mean – Computes sample size for a mean confidence interval
+    with a given number of measurement trials
+  - trials.ci.mean2 – Computes sample size for a 2-group mean difference
+    confidence interval with a given number of measurement trials
+  - trials.ci.mean.ps – Computes sample size for a paired-sample mean
+    difference confidence interval with a given number of measurement
+    trials
+  - trials.ci.lc.mean.bs – Computes sample size for between-subjects
+    mean linear contrast confidence interval with a given number of
+    measurement trials
+  - trials.ci.lc.mean.ws – Computes sample size for within-subjects mean
+    linear contrast confidence interval with a given number of
+    measurement trials
+  - trials.test.mean – Computes sample size for a test of a mean with a
+    given number of measurement trials
+  - trials.test.mean2 – Computes sample size for a test of a 2-group
+    mean difference with a given number of measurement trials
+  - trials.test.mean.ps – Computes sample size for a test of a
+    paired-sample mean difference with a given number of measurement
+    trials
+  - trials.test.lc.mean.bs – Computes sample size for a test of a
+    between-subjects mean linear contrast with a given number of
+    measurement trials
+  - trials.test.lc.mean.ws – Computes sample size for a test of a
+    within-subjects mean linear contrast with a given number of
+    measurement trials
+  - ci.var – Computes two-sided or one-sided confidence limits for a
+    one-group variance, a pooled variance, or a residual variance (this
+    function will soon replace the ci.var.upper function)
+  - size.ci.mean2.prior – Computes sample size for a two-group mean
+    difference confidence interval using a pooled variance planning
+    value from a prior study
+  - size.ci.prop2.prior – Computes sample size for a two-group
+    proportion difference confidence interval using proportion planning
+    values from a prior study
+- Modifications:
+  - size.test.slope – updated arguments, takes (alpha, pow, evar, x, es)
+  - test.prop – error in estimate fixed?
+
 ## statpsych version 2.0.0 (Release date: 2026/07/15)
+
+CRAN release: 2026-07-11
 
 Changes:
 
@@ -239,7 +285,7 @@ Changes:
   - ci.2x2.median.ws – Computes confidence intervals of effects in a 2x2
     within-subjects design for medians
   - ci.2x2.median.mixed – Computes confidence intervals of effects in a
-    2x2 mixed design  
+    2x2 mixed design\
     for medians
   - spearmanbrown – Computes the reliability of a scale with r2
     measurements given the reliability of a scale with r1 measurements
@@ -287,7 +333,7 @@ Changes:
   - ci.cqv1 – Computes confidence interval for a population coefficient
     of qualitative variation
   - ci.prop1.inv – Computes confidence interval for a population
-    proportion using inverse  
+    proportion using inverse\
     sampling
   - ci.prop2.inv – Computes confidence interval for a difference in
     population proportions using inverse sampling
@@ -298,7 +344,7 @@ Changes:
   - size.test.cor2 – Computes sample size for a test of equal Pearson or
     partial correlation in a 2-group design
   - size.test.cronbach2 – Computes sample size to test equality of
-    Cronbach reliability  
+    Cronbach reliability\
     coefficients in a 2-group design
   - size.ci.cronbach2 – Computes sample size for a 2-group Cronbach
     reliability difference confidence interval
@@ -311,7 +357,7 @@ Changes:
   - ci.rel2 – Computes confidence interval for a 2-group reliability
     difference
   - ci.cronbach2 – Computes confidence interval for a difference in
-    Cronbach reliabilities in  
+    Cronbach reliabilities in\
     a 2-group design
   - ci.2x2.stdmean.bs – Computes confidence intervals of standardized
     effects in a 2x2 between-subjects design for means

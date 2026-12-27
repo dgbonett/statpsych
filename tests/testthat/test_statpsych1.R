@@ -1417,3 +1417,179 @@ test_that("power.mann returns valid matrix", {
   
   testthat::expect_snapshot(res)
 })
+
+
+test_that("trials.ci.mean returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  
+  res <- trials.ci.mean(.05, 264.4, 10, .7, 5, 10)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.ci.mean2 returns valid matrix", {
+  colnames_expected <- c(
+   "n1", "n2"
+  )
+  
+  res <- trials.ci.mean2(.05, 37.1, 5, .824, 40, 30, 1)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.ci.mean.ps returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  
+  res <- trials.ci.mean.ps(.05, 23550, .427, 100, .402, 20, 30)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.ci.lc.mean.bs returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size per group"
+  )
+  v = c(.5, .5, -.5, -.5)
+  res <- trials.ci.lc.mean.bs(.05, 225, 10, .615, 10, 40, v)
+
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.ci.lc.mean.ws returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  q <- c(1, -1, -1, 1)
+  res <- trials.ci.lc.mean.ws(.05, 265, .8, 10, .87, 30, 40, q)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.test.mean returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  res <- trials.test.mean(.05, .9, 80.5, 7, .7, 10, 10)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+
+test_that("trials.test.mean2 returns valid matrix", {
+  colnames_expected <- c(
+    "n1", "n2"
+  )
+  res <- trials.test.mean2(.05, .95, 100, 10, .824, 40, 30, 1)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.test.mean.ps returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  res <- trials.test.mean.ps(.05, .90, .78, .5, .7, .784, 2, 3)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.test.lc.mean.bs returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size per group"
+  )
+  v <- c(.5, .5, -.5, -.5)
+  res <- trials.test.lc.mean.bs(.05, .90, 225, 8.5, .615, 10, 40, v)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("trials.test.lc.mean.ws returns valid matrix", {
+  colnames_expected <- c(
+    "Sample size"
+  )
+  q <- c(.5, .5, -.5, -.5)
+  res <- trials.test.lc.mean.ws(.05, .90, 50.7, 2, .85, .95, 80, 40, q)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("ci.var returns valid matrix", {
+  colnames_expected <- c(
+    "LL", "UL"
+  )
+  res <- ci.var(.05, 15, 98, 1)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
+
+
+test_that("size.ci.mean2.prior returns valid matrix", {
+  colnames_expected <- c(
+    "n1", "n2"
+  )
+  res <- size.ci.mean2.prior(.05, .10, 18.35, 24.21, 30, 30, 5, 1)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})

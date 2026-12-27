@@ -48,6 +48,7 @@ reference:
   desc:  Sample sizes for desired precision or power
   contents:
   - starts_with("size.")
+  - starts_with("trials.")
 
 - title: Simulations
   desc:  Test coverage of difference confidence intervals with simulated data

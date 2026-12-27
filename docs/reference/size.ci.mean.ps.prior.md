@@ -2,28 +2,26 @@
 
 Computes the sample size required to estimate a population mean
 difference in a paired-samples design with desired confidence interval
-precision in applications where an estimated variance and correlation
-from a prior study is available. The actual confidence interval width in
-the planned study will depend on the value of the estimated variance of
-the difference scores in the planned study. An estimated variance and
+precision in applications where variance and correlation estimates from
+a prior study are available. The actual confidence interval width in the
+planned study will depend on the value of the estimated variance of the
+difference scores in the planned study. An estimated variance and
 correlation from a prior study can be used to compute an upper
 prediction limit for the estimated difference score variance in the
 planned study. The upper prediction limit is then used as the difference
-score variance planning value. The probability that the 1 - alpha1
-confidence interval in the planned study will have a width that is less
-than the desired width is approximately 1 - alpha2 where alpha1 and
-alpha2 are specified values.
+score variance planning value. The probability that the 1-alpha1
+confidence interval for the mean difference in the planned study will
+have a width that is less than the desired width is approximately
+1-alpha2 where alpha1 and alpha2 are specified values. This sample size
+approach assumes that the population variance and correlation in the
+prior study are very similar to the population variance and correlation
+in the planned study.
 
-This sample size approach assumes that the population variance and
-correlation in the prior study is very similar to the population
-variance and correlation in the planned study. If information from a
-prior study is not available, the researcher must use expert opinion to
-guess the values of the variance and correlation that will be observed
-in the planned study. The
+The similar
 [size.ci.mean.ps](https://dgbonett.github.io/statpsych/reference/size.ci.mean.ps.md)
-function uses variance and correlation planning values that are based on
-expert opinion regarding the likely values of the variance and
-correlation estimates that will be observed in the planned study.
+function uses variance and correlation planning values that are
+subjective estimates of the variance and correlation estimates that will
+be observed in the planned study.
 
 For more details, see Section 1.31 of Bonett (2021, Volume 1)
 

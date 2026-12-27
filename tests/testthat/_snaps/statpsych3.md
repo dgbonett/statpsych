@@ -159,7 +159,7 @@
       res
     Output
        Estimate      z       p
-        0.01188 2.5156 0.01188
+           0.45 2.5156 0.01188
 
 # test.prop2 returns valid matrix
 
@@ -520,4 +520,12 @@
     Output
         Estimate         SE      z       p         LL        UL
        0.2119565 0.07602892 2.7878 0.02053 0.02585698 0.3980561
+
+# size.ci.prop2.prior returns valid matrix
+
+    Code
+      res
+    Output
+        n1  n2
+       160 160
 

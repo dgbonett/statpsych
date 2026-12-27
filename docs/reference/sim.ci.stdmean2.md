@@ -77,8 +77,8 @@ Returns a 1-row matrix. The columns are:
 ``` r
 sim.ci.stdmean2(.05, 20, 20, 1.5, 3, 4, .75, 5000)
 #>                         Coverage Lower Error Upper Error Ave CI Width   Ave Est
-#> Unweighted Standardizer   0.9174      0.0524      0.0302     1.341711 0.7830654
-#> Group 1 Standardizer      0.9468      0.0282      0.0250     1.813283 0.7819774
+#> Unweighted Standardizer   0.9182      0.0522      0.0296     1.341751 0.7837115
+#> Group 1 Standardizer      0.9478      0.0282      0.0240     1.812745 0.7823249
 
 # Should return (within sampling error):
 #                         Coverage Lower Error Upper Error Ave CI Width   Ave Est

@@ -8,20 +8,17 @@ of the estimated proportion in the planned study. An estimated
 proportion from a prior study is used to predict the value of the
 estimated proportion in the planned study, and the predicted proportion
 estimate is then used as a planning value in the sample size
-computation. The probability that the 1 - alpha1 confidence interval in
-the planned study will have a width that is less than the desired width
-is approximately 1 - alpha2 where alpha1 and alpha2 are specified
-values.
+computation. The probability that the 1-alpha1 confidence interval for
+the populatin proportion in the planned study will have a width that is
+less than the desired width is approximately 1-alpha2 where alpha1 and
+alpha2 are specified values. This sample size approach assumes that the
+population proportion in the prior study is very similar to the
+population proportion in the planned study.
 
-This sample size approach assumes that the population proportion in the
-prior study is very similar to the population proportion in the planned
-study. If an estimated proportion from a prior study is not available
-the researcher must use expert opinion to guess the value of the
-proportion that will be observed in the planned study. The
+The similar
 [size.ci.prop](https://dgbonett.github.io/statpsych/reference/size.ci.prop.md)
-function uses a proportion planning value that is based on expert
-opinion regarding the likely value of the proportion estimate that will
-be observed in the planned study.
+function uses a proportion planning value that is a subjective estimate
+of the proportion estimate that will be observed in the planned study.
 
 For more details, see Section 1.16 of Bonett (2021, Volume 3)
 

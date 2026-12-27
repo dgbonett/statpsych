@@ -127,6 +127,7 @@
 <url><loc>https://dgbonett.github.io/statpsych/reference/ci.tetra.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/ci.theil.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/ci.tukey.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/ci.var.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/ci.var.upper.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/ci.yule.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/etasqr.adj.html</loc></url>
@@ -209,6 +210,7 @@
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.mean.ps.prior.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.mean1.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.mean2.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.mean2.prior.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.median.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.median2.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.oddsratio.html</loc></url>
@@ -219,6 +221,7 @@
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.prop.ps.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.prop1.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.prop2.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.prop2.prior.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.ratio.mean.ps.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.ratio.mean2.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/size.ci.ratio.prop.ps.html</loc></url>
@@ -289,5 +292,15 @@
 <url><loc>https://dgbonett.github.io/statpsych/reference/test.skew.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/test.spear.html</loc></url>
 <url><loc>https://dgbonett.github.io/statpsych/reference/test.spear2.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.ci.lc.mean.bs.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.ci.lc.mean.ws.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.ci.mean.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.ci.mean.ps.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.ci.mean2.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.test.lc.mean.bs.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.test.lc.mean.ws.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.test.mean.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.test.mean.ps.html</loc></url>
+<url><loc>https://dgbonett.github.io/statpsych/reference/trials.test.mean2.html</loc></url>
 </urlset>
 

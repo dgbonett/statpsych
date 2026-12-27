@@ -882,3 +882,19 @@ test_that("ci.lc.prop.scheffe example", {
   testthat::expect_snapshot(res)
 })
 
+
+
+
+
+test_that("size.ci.prop2.prior returns valid matrix", {
+  colnames_expected <- c(
+    "n1", "n2"
+  )
+  res <- size.ci.prop2.prior(.05, .10, .342, .157, 50, 75, .2, 1)
+  
+  testthat::expect_equal(class(res), c("matrix", "array"))
+  testthat::expect_equal(dim(res), c(1, length(colnames_expected)))
+  testthat::expect_equal(colnames(res), colnames_expected)
+  
+  testthat::expect_snapshot(res)
+})
