@@ -1,4 +1,4 @@
-statpsych version 2.1.0 (Release date: 2026/11/xx)
+statpsych version 2.1.0 (Release date: 2026/12/xx)
 ===========
 
 Changes:
@@ -17,6 +17,9 @@ Changes:
     * ci.var -- Computes two-sided or one-sided confidence limits for a one-group variance, a pooled variance, or a residual variance (this function will soon replace the ci.var.upper function)
     * size.ci.mean2.prior -- Computes sample size for a two-group mean difference confidence interval using a pooled variance planning value from a prior study
     * size.ci.prop2.prior -- Computes sample size for a two-group proportion difference confidence interval using proportion planning values from a prior study
+* Changes
+    * size.test.slope -- the null hypothesis value is now assumed to be zero and is no longer an input parameter
+    * test.prop -- a bug (introduced in version 2.0) in the displayed estimated proportion has been corrected 
 
 
 statpsych version 2.0.0 (Release date: 2026/07/15)
