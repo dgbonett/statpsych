@@ -1435,6 +1435,81 @@ ci.ratio.mad2 <- function(alpha, y1, y2) {
 }
 
 
+#  ci.var =================================================================== 
+#' Confidence limits for variance, pooled variance, or residual variance
+#'
+#'                        
+#' @description
+#' Computes two-sided or one-sided confidence limit(s) for a one-group variance, 
+#' a pooled variance from two or more independent groups, or a residual
+#' variance from a linear model. The function requires an estimate of the
+#' variance and the degrees of freedom (df) for the variance. For a 
+#' one-group variance df = n - 1, for a pooled variance df = n - k where k is 
+#' the number of groups, and for a residual variance df = n - s - 1 where s is
+#' the number of predictor variables and n is the sample size. This function 
+#' should be used only if the data appear to come from an approximate normal 
+#' or mildly platykurtic distribution.
+#'
+#'
+#' @param  alpha  alpha value for upper 1-alpha confidence 
+#' @param  var    estimated variance 
+#' @param  df     degrees of freedom 
+#' @param  type   
+#' * set to 1 for two-sided confidence interval 
+#' * set to 2 for one-sided upper confidence limit 
+#' * set to 3 for one-sided lower confidence limit 
+#'
+#'
+#' @return 
+#' Returns two-sided or one-sided confidence limit(s) of a population variance
+#'
+#'
+#' @references
+#' \insertRef{Bonett2021}{statpsych}
+#'
+#'
+#' @examples
+#' ci.var(.05, 15.2, 98, 2)
+#'
+#' # Should return:
+#' #       UL
+#' # 19.55785
+#'
+#' ci.var(.05, 15, 98, 1)
+#'
+#' # Should return:
+#' #        LL      UL
+#' #  11.70314 20.54594
+#'  
+#' 
+#' @importFrom stats qf
+#' @export
+ci.var <- function(alpha, var, df, type) {
+ if (type == 1) {
+  c1 <- qchisq(1 - alpha/2, df)
+  c2 <- qchisq(alpha/2, df)
+  ll <- df*var/c1
+  ul <- df*var/c2
+  out <- t(c(ll, ul))
+  colnames(out) <- c("LL", "UL")
+ }
+ else if (type == 2) {
+  c2 <- qchisq(alpha, df)
+  ul <- df*var/c2
+  out <- matrix(ul, nrow = 1, ncol = 1)
+  colnames(out) <- "UL"
+ }
+ else {
+  c1 <- qchisq(1-alpha, df)
+  ll <- df*var/c1
+  out <- matrix(ll, nrow = 1, ncol = 1)
+  colnames(out) <- "LL"
+ }
+ rownames(out) <- ""
+ return(out)
+}
+
+
 #  ci.sd ====================================================================== 
 #' Confidence interval for a standard deviation 
 #'
@@ -5478,18 +5553,16 @@ size.ci.second <- function(n0, w0, w) {
 #' variance in the planned study. An estimated variance from a prior study 
 #' can be used to compute an upper prediction limit for the estimated variance 
 #' in the planned study. The upper prediction limit is then used as the variance
-#' planning value. The probability that the 1 - alpha1 confidence interval
+#' planning value. The probability that the 1-alpha1 confidence interval
 #' in the planned study will have a width that is less than the desired width
-#' is approximately 1 - alpha2 where alpha1 and alpha2 are specified values.
-#'
+#' is approximately 1-alpha2 where alpha1 and alpha2 are specified values.
 #' This sample size approach assumes that the population variance in the 
 #' prior study is very similar to the population variance in the planned 
-#' study. If an estimated variance from a prior study is not available,
-#' the researcher must use expert opinion to guess the value of the variance
-#' that will be observed in the planned study. The \link[statpsych]{size.ci.mean} 
-#' function uses a variance planning value that is based on expert opinion
-#' regarding the likely value of the variance estimate that will be observed 
-#' in the planned study. 
+#' study. 
+#'
+#' The similar \link[statpsych]{size.ci.mean} function uses a variance
+#' planning value that is a subjective estimate of the variance estimate that
+#' will be observed in the planned study. 
 #'
 #' For more details, see Section 1.31 of Bonett (2021, Volume 1)
 #'
@@ -5520,20 +5593,104 @@ size.ci.second <- function(n0, w0, w) {
 size.ci.mean.prior <- function(alpha1, alpha2, var0, n0, w) {
  if (var0 < 0) {stop("variance must be positive")}
  if (alpha2 > .5) {stop("alpha2 cannot be greater than .5")}
- ci <- ci.var.upper(alpha2, var0, n0)
- ul <- ci[1,1]
+ ul <- ci.var.upper(alpha2, var0, n0)
  n1 <- size.ci.mean(alpha1, ul, w)
- pi <- pi.var(alpha2, var0, n0, n1, 2)
- ul <- pi[1,1]
+ ul <- pi.var(alpha2, var0, n0, n1, 2)
  n2 <- size.ci.mean(alpha1, ul, w)
- pi <- pi.var(alpha2, var0, n0, n2, 2)
- ul <- pi[1,1]
+ ul <- pi.var(alpha2, var0, n0, n2, 2)
  n <- size.ci.mean(alpha1, ul, w)
  out <- matrix(n, nrow = 1, ncol = 1)
  colnames(out) <- "Sample size"
  rownames(out) <- ""
  return(out)
 }
+
+
+#  size.ci.mean2.prior =========================================================
+#' Sample size for a mean difference confidence interval using an estimated 
+#' pooled variance from a prior study 
+#'
+#'                
+#' @description
+#' Computes the sample size required to estimate a population mean difference
+#' in a 2-group design with desired confidence interval precision in 
+#' applications where an estimated pooled variance from a prior study is 
+#' available. The actual confidence interval width in the planned study will 
+#' depend on the value of the estimated variance in the planned study. An 
+#' estimated pooled variance from a prior study can be used to compute an 
+#' upper 1-alpha2 prediction limit for the estimated pooled variance in the
+#' planned study. The upper prediction limit is then used as the variance 
+#' planning value. The probability that the 1-alpha1 confidence interval for
+#' the population mean difference in the planned study will have a width that
+#' is less than the desired width is approximately 1-alpha2 where alpha1 and
+#' alpha2 are specified values. Set R = 1 for equal sample sizes in the planned
+#' study. For unequal sample sizes in the planned study, this function assumes 
+#' equal population variances. This sample size approach assumes that the 
+#' population pooled variance in the prior study is very similar to the 
+#' population pooled variance in the planned study. 
+#'
+#' The similar \link[statpsych]{size.ci.mean2} function uses an average 
+#' variance planning value that is a subjective estimate of the estimated
+#' average variance that will be observed in the planned study. 
+#'
+#' For more details, see Section 1.31 of Bonett (2021, Volume 1)
+#'
+#'
+#' @param  alpha1  alpha level for 1-alpha1 confidence in the planned study
+#' @param  alpha2  alpha level for the 1-alpha2 prediction interval 
+#' @param  var01   estimated group 1 variance in prior study
+#' @param  var02   estimated group 2 variance in prior study
+#' @param  n01     group 1 sample size in prior study
+#' @param  n02     group 2 sample size in prior study
+#' @param  w       desired confidence interval width
+#' @param  R       n2/n1 ratio in planned study
+#'
+#'
+#' @return
+#' Returns the required sample size per group
+#'
+#'
+#' @references
+#' \insertRef{Bonett2021}{statpsych}
+#'
+#'
+#' @examples
+#' size.ci.mean2.prior(.05, .10, 18.35, 24.21, 30, 30, 5, 1)
+#'
+#' # Should return:
+#' # n1  n2
+#' # 38  38
+#'
+#' size.ci.mean2.prior(.05, .20, 18.35, 24.21, 30, 30, 5, 1)
+#'
+#' # Should return:
+#' # n1  n2
+#' # 34  34
+#'
+#'
+#' @export    
+size.ci.mean2.prior <- function(alpha1, alpha2, var01, var02, n01, n02, w, R) {
+  if (var01 < 0) {stop("variances must be positive")}
+  if (alpha2 > .5) {stop("alpha2 cannot be greater than .5")}
+  var0 <- ((n01 - 1)*var01 + (n02 - 1)*var02)/(n01 + n02 - 2)
+  n0 <- n01 + n02 - 1
+  var <- ci.var.upper(alpha2, var0, n0)
+  n1 <- size.ci.mean2(alpha1, var, w, R)
+  n11 <- n1[1,1]
+  n12 <- n1[1,2]
+  n1 <- n11 + n12 - 1
+  var <- pi.var(alpha2, var0, n0, n1, 2)
+  n2 <- size.ci.mean2(alpha1, var, w, R)
+  n21 <- n2[1,1]
+  n22 <- n2[1,2]
+  n2 <- n21 + n22 - 1
+  var <- pi.var(alpha2, var0, n0, n2, 2)
+  out <- size.ci.mean2(alpha1, var, w, R)
+  colnames(out) <- c("n1", "n2")
+  rownames(out) <- ""
+  return(out)
+}
+
 
 #  size.ci.mean.ps.prior =========================================================
 #' Sample size for a paired-samples mean difference confidence interval using
@@ -5543,26 +5700,23 @@ size.ci.mean.prior <- function(alpha1, alpha2, var0, n0, w) {
 #' @description
 #' Computes the sample size required to estimate a population mean difference
 #' in a paired-samples design with desired confidence interval precision in 
-#' applications where an estimated variance and correlation from a prior study 
-#' is available. The actual confidence interval width in the planned study will 
-#' depend on the value of the estimated variance of the difference scores in the
-#' planned study. An estimated variance and correlation from a prior study 
+#' applications where variance and correlation estimates from a prior study 
+#' are available. The actual confidence interval width in the planned study will 
+#' depend on the value of the estimated variance of the difference scores in 
+#' the planned study. An estimated variance and correlation from a prior study 
 #' can be used to compute an upper prediction limit for the estimated difference
 #' score variance in the planned study. The upper prediction limit is then used
 #' as the difference score variance planning value. The probability that the
-#' 1 - alpha1 confidence interval in the planned study will have a width that 
-#' is less than the desired width is approximately 1 - alpha2 where alpha1 and
-#' alpha2 are specified values.
+#' 1-alpha1 confidence interval for the mean difference in the planned study 
+#' will have a width that is less than the desired width is approximately 
+#' 1-alpha2 where alpha1 and alpha2 are specified values. This sample size 
+#' approach assumes that the population variance and correlation in the prior
+#' study are very similar to the population variance and correlation in the 
+#' planned study. 
 #'
-#' This sample size approach assumes that the population variance and correlation
-#' in the prior study is very similar to the population variance and correlation
-#' in the planned study. If information from a prior study is not available,
-#' the researcher must use expert opinion to guess the values of the variance
-#' and correlation that will be observed in the planned study. The 
-#' \link[statpsych]{size.ci.mean.ps} function uses variance and correlation 
-#' planning values that are based on expert opinion regarding the likely values
-#' of the variance and correlation estimates that will be observed in the planned 
-#' study. 
+#' The similar \link[statpsych]{size.ci.mean.ps} function uses variance and
+#' correlation planning values that are subjective estimates of the variance 
+#' and correlation estimates that will be observed in the planned study. 
 #'
 #' For more details, see Section 1.31 of Bonett (2021, Volume 1)
 #'
@@ -5596,14 +5750,11 @@ size.ci.mean.ps.prior <- function(alpha1, alpha2, var0, cor0, n0, w) {
  if (cor0 > .999 | cor0 < -.999) {stop("correlation must be between -.999 and .999")}
  if (alpha2 > .5) {stop("alpha2 cannot be greater than .5")}
  vard <- 2*var0*(1 - cor0)
- ci <- ci.var.upper(alpha2, vard, n0)
- ul <- ci[1,1]
+ ul <- ci.var.upper(alpha2, vard, n0)
  n1 <- size.ci.mean(alpha1, ul, w)
- pi <- pi.var(alpha2, vard, n0, n1, 2)
- ul <- pi[1,1]
+ ul <- pi.var(alpha2, vard, n0, n1, 2)
  n2 <- size.ci.mean(alpha1, ul, w)
- pi <- pi.var(alpha2, vard, n0, n2, 2)
- ul <- pi[1,1]
+ ul <- pi.var(alpha2, vard, n0, n2, 2)
  n <- size.ci.mean(alpha1, ul, w)
  out <- matrix(n, nrow = 1, ncol = 1)
  colnames(out) <- "Sample size"
@@ -5953,6 +6104,358 @@ size.ci.sd <- function(alpha, r) {
  ll <- sqrt((n0 - 1)/chi2)
  r0 <- ul/ll
  n <- ceiling(n0*(log(r0)/log(r))^2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.ci.mean =============================================================
+#' Sample size for a single mean confidence interval with a given number of 
+#' measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to estimate a population mean with desired
+#' confidence interval precision where the response variable is an average  
+#' from t2 measurement trials. Multiple measurement trials are often used 
+#' in studies that measure reaction time, brain activity, or physical 
+#' performance. The measurement trials could also be different raters or 
+#' alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for 1-alpha confidence
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   w       desired confidence interval width
+#' @param   rel     reliability of an average of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#'
+#'
+#' @return
+#' Returns the required sample size
+#'
+#'
+#' @examples
+#' trials.ci.mean(.05, 264.4, 10, .7, 5, 10)
+#'
+#' # Should return:
+#' # Sample size
+#' #          37
+#'
+#' trials.ci.mean(.05, 264.4, 10, .7, 5, 30)
+#'
+#' # Should return:
+#' # Sample size
+#' #          33
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.ci.mean <- function(alpha, var, w, rel, t1, t2) {
+ z <- qnorm(1 - alpha/2)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ n <- ceiling(4*var_t2*(z/w)^2 + z^2/2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.ci.mean2 ==========================================================
+#' Sample size for a 2-group mean difference confidence interval with a given 
+#' number of measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to estimate a difference in population
+#' means with desired confidence interval precision in a 2-group design where
+#' the response variable is an average from t2 measurement trials. Multiple
+#' measurement trials are often used in studies that measure reaction time, 
+#' brain activity, or physical performance. The measurement trials could also
+#' be different raters or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#' Set R = 1 for equal sample sizes.
+#'
+#'
+#' @param   alpha   alpha level for 1-alpha confidence
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   w       desired confidence interval width
+#' @param   rel     reliability of an average of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#' @param   R       n2/n1 ratio
+#'
+#'
+#' @return
+#' Returns the required sample size per group
+#'
+#'
+#' @examples
+#' trials.ci.mean2(.05, 37.1, 5, .824, 40, 30, 1)
+#'
+#' # Should return:
+#' # n1 n2
+#' # 50 50
+#'
+#' trials.ci.mean2(.05, 37.1, 5, .824, 40, 60, 1)
+#'
+#' # Should return:
+#' # n1 n2
+#' # 44 44
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.ci.mean2 <- function(alpha, var, w, rel, t1, t2, R) {
+ z <- qnorm(1 - alpha/2)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ n1 <- ceiling(4*var_t2*(1 + 1/R)*(z/w)^2 + z^2/4)
+ n2 <- ceiling(R*n1)
+ out <- t(c(n1, n2))
+ colnames(out) <- c("n1", "n2")
+ rownames(out) <- ""
+ return(out)
+}
+
+
+# trials.ci.mean.ps ===========================================================
+#' Sample size for a paired-samples mean difference confidence interval with a 
+#' given number of measurement trials
+#'
+#'                             
+#' @description
+#' Computes the sample size required to estimate a difference in population
+#' means with desired confidence interval precision in a paired-samples design
+#' where the response variable is an average from t2 measurement trials. 
+#' Multiple measurement trials are often used in studies that measure reaction
+#' time, brain activity, or physical performance. The measurement trials could 
+#' also be different raters or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for 1-alpha confidence
+#' @param   var     planning value of variance for an average score of t1 trials
+#' @param   cor     planning value of correlation for paired average scores of t1 trials
+#' @param   w       desired confidence interval width
+#' @param   rel     reliability of an average score of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#'
+#'
+#' @return
+#' Returns the required sample size
+#'
+#'
+#' @examples
+#' trials.ci.mean.ps(.05, 23550, .427, 100, .402, 20, 30)
+#'
+#' # Should return:
+#' # Sample size
+#' #          29
+#'
+#' trials.ci.mean.ps(.05, 23550, .427, 100, .402, 20, 50)
+#'
+#' # Should return:
+#' # Sample size
+#' #          18
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.ci.mean.ps <- function(alpha, var, cor, w, rel, t1, t2) {
+ z <- qnorm(1 - alpha/2)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- (a)*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ corT <- cor/rel
+ cor_t2 <- corT*rel_t2
+ n <- ceiling(8*var_t2*(1 - cor_t2)*(z/w)^2 + z^2/2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.ci.lc.mean.bs =======================================================
+#' Sample size for between-subjects mean linear contrast confidence interval
+#' with a given number of measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a linear contrast of population 
+#' means with desired confidence interval precision in a between-subjects design
+#' where the response variable is an average from t2 measurement trials. 
+#' Multiple measurement trials are often used in studies that measure reaction 
+#' time, brain activity, or physical performance. The measurement trials could
+#' also be different raters or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for 1-alpha confidence
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   w       desired confidence interval width
+#' @param   rel     reliability of an average score of t1 trials
+#' @param   t1      number of measurement trials in the prior study
+#' @param   t2      number of measurement trials in the planned study
+#' @param   v       vector of contrast coefficients
+#'
+#'
+#' @return
+#' Returns the required sample size per group
+#'
+#'
+#' @examples
+#' v = c(.5, .5, -.5, -.5)
+#' trials.ci.lc.mean.bs(.05, 225, 10, .615, 10, 40, v)
+#'
+#' # Should return:
+#' # Sample size per group
+#' #                    26
+#'
+#' v = c(.5, .5, -.5, -.5)
+#' trials.ci.lc.mean.bs(.05, 225, 10, .615, 10, 20, v)
+#'
+#' # Should return:
+#' # Sample size per group
+#' #                    29
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.ci.lc.mean.bs <- function(alpha, var, w, rel, t1, t2, v) {
+ z <- qnorm(1 - alpha/2)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ m <- length(v) - sum(v == 0)
+ n <- ceiling(4*var_t2*(t(v)%*%v)*(z/w)^2 + z^2/(2*m))
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size per group"
+ rownames(out) <- ""
+ return(out)
+}
+
+	
+#  trials.ci.lc.mean.ws ========================================================
+#' Sample size for a within-subjects linear contrast confidence interval 
+#' for a given number of measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a linear contrast of population 
+#' means with desired confidence interval precision in a within-subjects design
+#' where the response variable is an average from t2 measurement trials. 
+#' Multiple measurement trials are often used in studies that measure reaction 
+#' time, brain activity, or physical performance. The measurement trials could
+#' also be different raters or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param  alpha  alpha level for 1-alpha confidence 
+#' @param  var    planning value of within-group variance for an average score of t1 trials
+#' @param  cor    planning value of average correlation among average scores of t1 trials
+#' @param  w      desired confidence interval width
+#' @param  rel    reliability of an average score of t1 trials
+#' @param  t1     number of measurement trials in the pilot study
+#' @param  t2     number of measurement trials in the planned study
+#' @param  q      vector of within-subjects contrast coefficients 
+#'
+#'
+#' @return 
+#' Returns the required sample size 
+#'
+#'
+#' @examples
+#' q <- c(1, -1, -1, 1)
+#' trials.ci.lc.mean.ws(.05, 265, .8, 10, .87, 30, 40, q)
+#'
+#' # Should return:
+#' # Sample size
+#' #          30
+#'
+#' q <- c(1, -1, -1, 1)
+#' trials.ci.lc.mean.ws(.05, 265, .8, 10, .87, 30, 20, q)
+#'
+#' # Should return:
+#' # Sample size
+#' #          46
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'  
+#' 
+#' @importFrom stats qnorm
+#' @export
+trials.ci.lc.mean.ws <- function(alpha, var, cor, w, rel, t1, t2, q) {
+ z <- qnorm(1 - alpha/2)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ corT <- cor/rel
+ cor_t2 <- corT*rel_t2
+ n <- ceiling(4*(1 - cor_t2)*var_t2*(t(q)%*%q)*(z/w)^2 + z^2/2)
  out <- matrix(n, nrow = 1, ncol = 1)
  colnames(out) <- "Sample size"
  rownames(out) <- ""
@@ -6672,6 +7175,367 @@ size.test.sign.ps <- function(alpha, pow, p) {
 }
 
 
+# trials.test.mean ===========================================================
+#' Sample size for a test of a single mean with a given number of measurement
+#' trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a single population mean with 
+#' desired power where the response variable is an average from t2
+#' measurement trials. Multiple measurement trials are often used in studies
+#' that measure reaction time, brain activity, or physical performance.
+#' The measurement trials could also be different raters or alternate forms 
+#' of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for hypothesis test
+#' @param   pow     desired power
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   es      planning value of mean minus null hypothesis value
+#' @param   rel     reliability of an average of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#'
+#'
+#' @return
+#' Returns the required sample size
+#'
+#'
+#' @examples
+#' trials.test.mean(.05, .9, 80.5, 7, .7, 10, 10)
+#'
+#' # Should return:
+#' # Sample size
+#' #          20
+#'
+#' trials.test.mean(.05, .9, 80.5, 7, .7, 10, 30)
+#'
+#' # Should return:
+#' # Sample size
+#' #          16
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.test.mean <- function(alpha, pow, var, es, rel, t1, t2) {
+ za <- qnorm(1 - alpha/2)
+ zb <- qnorm(pow)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ n <- ceiling(var_t2*(za + zb)^2/es^2 + za^2/2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.test.mean2 ==========================================================
+#' Sample size for a test of a 2-group mean difference with a given number of 
+#' measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a difference in population
+#' means with desired power in a 2-group design where the response variable
+#' is an average from t2 measurement trials. Multiple measurement trials
+#' are often used in studies that measure reaction time, brain activity, or 
+#' physical performance. The measurement trials could also be different raters
+#' or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#' Set R = 1 for equal sample sizes.
+#'
+#'
+#' @param   alpha   alpha level for hypothesis test
+#' @param   pow     desired power
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   es      planning value of mean difference
+#' @param   rel     reliability of an average score of t1 trials
+#' @param   t1      number of measurement trials in the prior study
+#' @param   t2      number of measurement trials in the planned study
+#' @param   R       n2/n1 ratio
+#'
+#'
+#' @return
+#' Returns the required sample size per group
+#'
+#'
+#' @examples
+#' trials.test.mean2(.05, .95, 100, 10, .824, 40, 30, 1)
+#'
+#' # Should return:
+#' # n1 n2
+#' # 29 29
+#'
+#' trials.test.mean2(.05, .95, 100, 10, .824, 40, 60, 1)
+#'
+#' # Should return:
+#' # n1 n2
+#' # 26 26
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.test.mean2 <- function(alpha, pow, var, es, rel, t1, t2, R) {
+ za <- qnorm(1 - alpha/2)
+ zb <- qnorm(pow)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ n1 <- ceiling(var_t2*(1 + 1/R)*(za + zb)^2/es^2 + za^2/4)
+ n2 <- ceiling(R*n1)
+ out <- t(c(n1, n2))
+ colnames(out) <- c("n1", "n2")
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.test.mean.ps ========================================================
+#' Sample size for a test of a paired-samples difference in means with a given
+#' number of measurement trials
+#'
+#'                         
+#' @description
+#' Computes the sample size required to test a difference in population means
+#' with desired power in a paired-samples design where the response variable 
+#' is an average from t2 trials. Multiple measurement trials are often used
+#' in studies that measure reaction time, brain activity, or physical 
+#' performance. The measurement trials could also be different raters or 
+#' alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for hypothesis test
+#' @param   pow     desired power
+#' @param   var     planning value of variance for an average score of t1 trials
+#' @param   es      planning value of mean difference
+#' @param   cor     planning value of correlation for paired average scores of t1 trials
+#' @param   rel     reliability of an average score of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#'
+#'
+#' @return
+#' Returns the required sample size
+#'
+#'
+#' @examples
+#' trials.test.mean.ps(.05, .90, .78, .5, .7, .784, 2, 3)
+#'
+#' # Should return:
+#' # Sample size
+#' #          17
+#'
+#' trials.test.mean.ps(.05, .90, .78, .5, .7, .784, 2, 1)
+#'
+#' # Should return:
+#' # Sample size
+#' #          36
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.test.mean.ps <- function(alpha, pow, var, es, cor, rel, t1, t2) {
+ za <- qnorm(1 - alpha/2)
+ zb <- qnorm(pow)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ corT <- cor/rel
+ cor_t2 <- corT*rel_t2
+ n <- ceiling(2*var_t2*(1 - cor_t2)*(za + zb)^2/es^2 + za^2/2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.test.lc.mean.bs =====================================================
+#' Sample size for a test of a linear contrast of means in a between-subjects 
+#' design with a given number of measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a linear contrast of population
+#' means with desired power in a between-subjects design where the response 
+#' variable is an average from t2 measurement trials. Multiple measurement 
+#' trials are often used in studies that measure reaction time, brain activity, 
+#' or physical performance. The measurement trials could also be different
+#' raters or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param   alpha   alpha level for hypothesis test
+#' @param   pow     desired power
+#' @param   var     planning value of within-group variance for an average score of t1 trials
+#' @param   es      planning value of mean difference
+#' @param   rel     reliability of an average score of t1 trials
+#' @param   t1      number of measurement trials in the pilot study
+#' @param   t2      number of measurement trials in the planned study
+#' @param   v       vector of contrast coefficients
+#'
+#'
+#' @return
+#' Returns the required sample size per group
+#'
+#'
+#' @examples
+#' v <- c(.5, .5, -.5, -.5)
+#' trials.test.lc.mean.bs(.05, .90, 225, 8.5, .615, 10, 40, v)
+#'
+#' # Should return:
+#' # Sample size per group
+#' #                    24
+#'
+#' v <- c(.5, .5, -.5, -.5)
+#' trials.test.lc.mean.bs(.05, .90, 225, 8.5, .615, 10, 20, v)
+#'
+#' # Should return:
+#' # Sample size per group
+#' #                    27
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'
+#'
+#' @importFrom stats qnorm
+#' @export
+trials.test.lc.mean.bs <- function(alpha, pow, var, es, rel, t1, t2, v) {
+ za <- qnorm(1 - alpha/2)
+ zb <- qnorm(pow)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ m <- length(v) - sum(v == 0)
+ n <- ceiling(var_t2*(t(v)%*%v)*(za + zb)^2/es^2 + za^2/(2*m))
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size per group"
+ rownames(out) <- ""
+ return(out)
+}
+
+
+#  trials.test.lc.mean.ws ======================================================= 
+#' Sample size for a test of a within-subjects mean linear contrast for a 
+#' given number of measurement trials
+#'
+#'
+#' @description
+#' Computes the sample size required to test a linear contrast of population
+#' means with desired power in a within-subjects design where the response 
+#' variable is an average from t2 trials. Multiple measurement trials are
+#' often used in studies that measure reaction time, brain activity, or 
+#' physical performance. The measurement trials could also be different raters
+#' or alternate forms of a test or questionnaire. 
+#'
+#' The planning variance is assumed to have been estimated in a pilot study
+#' that used t1 measurement trials. Using a smaller number of trials in the 
+#' planned study will require a larger sample size but less time per 
+#' participant. This function requires a planning value of the reliability of a
+#' response variable based on t1 measurement trials. If this reliability is not
+#' known, it could be estimated in a pilot study using Cronbach's alpha. 
+#'
+#'
+#' @param  alpha  alpha level for hypothesis test 
+#' @param  pow    desired power
+#' @param  var    planning value of within-group variance for an average score of t1 trials
+#' @param  es     planning value of linear contrast of means
+#' @param  cor    planning value of average correlation among average scores of t1 trials
+#' @param  rel    reliability of an average score of t1 trials
+#' @param  t1     number of measurement trials in the pilot study
+#' @param  t2     number of measurement trials in the planned study
+#' @param  q      vector of contrast coefficients 
+#'
+#'
+#' @return 
+#' Returns the required sample size 
+#'
+#'
+#' @examples
+#' q <- c(.5, .5, -.5, -.5)
+#' trials.test.lc.mean.ws(.05, .90, 50.7, 2, .85, .95, 80, 40, q)
+#'
+#' # Should return:
+#' # Sample size
+#' #          29
+#'
+#' q <- c(.5, .5, -.5, -.5)
+#' trials.test.lc.mean.ws(.05, .90, 50.7, 2, .85, .95, 80, 120, q)
+#'
+#' # Should return:
+#' # Sample size
+#' #          20
+#'
+#'
+#' @references
+#' \insertRef{Bonett2026}{statpsych}
+#'  
+#' 
+#' @importFrom stats qnorm
+#' @export
+trials.test.lc.mean.ws <- function(alpha, pow, var, es, cor, rel, t1, t2, q) {
+ za <- qnorm(1 - alpha/2)
+ zb <- qnorm(pow)
+ a <- t2/t1
+ varT <- var*rel
+ rel_t2 <- a*rel/(1 + (a - 1)*rel)
+ var_t2 <- varT/rel_t2
+ corT <- cor/rel
+ cor_t2 <- corT*rel_t2
+ n <- ceiling(var_t2*(1 - cor_t2)*(t(q)%*%q)*(za + zb)^2/es^2 + za^2/2)
+ out <- matrix(n, nrow = 1, ncol = 1)
+ colnames(out) <- "Sample size"
+ rownames(out) <- ""
+ return(out)
+}
+
+
 # ======================= Power for Planned Sample Size =======================
 #  power.mean ================================================================
 #' Approximates the power of a one-sample t-test for a planned sample size
@@ -7304,8 +8168,16 @@ pi.var <- function(alpha, var, n0, n, type) {
 #' @description
 #' Computes an upper confidence limit for a population variance using an 
 #' estimated variance from a sample of size n in a prior study. The upper limit
-#' can be used as a variance planning value in sample size functions for 
-#' desired power that require a planning value of the population variance.
+#' can be used as a variance planning value in sample size functions that 
+#' require a planning value of a population variance.
+#'
+#' This function can also be used to compute an upper confidence limit for
+#' a pooled population variance using the estimated pooled variance from
+#' two or more independent groups. When analyzing a pooled variance, n
+#' must be set equal to the total sample size minus the number of groups
+#' plus one. The upper confidence limit for a pooled variance can be used
+#' as a variance planning value in sample size functions that require a
+#' planning value of a population variance.
 #'
 #' For more details, see Section 1.31 of Bonett (2021, Volume 1)
 #'
@@ -7315,7 +8187,7 @@ pi.var <- function(alpha, var, n0, n, type) {
 #' @param  n      sample size
 
 #' @return 
-#' Returns an upper limit (UL) variance planning value
+#' Returns an upper confidence limit (UL) for the population variance
 #'
 #'
 #' @references

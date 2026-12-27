@@ -108,6 +108,7 @@ export(ci.stdmean2)
 export(ci.tetra)
 export(ci.theil)
 export(ci.tukey)
+export(ci.var)
 export(ci.var.upper)
 export(ci.yule)
 export(etasqr.adj)
@@ -179,6 +180,7 @@ export(size.ci.mean.prior)
 export(size.ci.mean.ps)
 export(size.ci.mean.ps.prior)
 export(size.ci.mean2)
+export(size.ci.mean2.prior)
 export(size.ci.median)
 export(size.ci.median2)
 export(size.ci.oddsratio)
@@ -188,6 +190,7 @@ export(size.ci.prop)
 export(size.ci.prop.prior)
 export(size.ci.prop.ps)
 export(size.ci.prop2)
+export(size.ci.prop2.prior)
 export(size.ci.ratio.mean.ps)
 export(size.ci.ratio.mean2)
 export(size.ci.ratio.prop.ps)
@@ -252,28 +255,40 @@ export(test.prop2)
 export(test.skew)
 export(test.spear)
 export(test.spear2)
+export(trials.ci.lc.mean.bs)
+export(trials.ci.lc.mean.ws)
+export(trials.ci.mean)
+export(trials.ci.mean.ps)
+export(trials.ci.mean2)
+export(trials.test.lc.mean.bs)
+export(trials.test.lc.mean.ws)
+export(trials.test.mean)
+export(trials.test.mean.ps)
+export(trials.test.mean2)
 importFrom(semTools,mvrnonnorm)
-importFrom(stats,cor)
-importFrom(stats,dnorm)
-importFrom(stats,median)
-importFrom(stats,na.omit)
-importFrom(stats,pbinom)
-importFrom(stats,pchisq)
-importFrom(stats,pf)
-importFrom(stats,pnorm)
-importFrom(stats,pt)
-importFrom(stats,ptukey)
-importFrom(stats,qbeta)
-importFrom(stats,qchisq)
-importFrom(stats,qf)
-importFrom(stats,qnorm)
-importFrom(stats,qt)
-importFrom(stats,qtukey)
-importFrom(stats,quantile)
-importFrom(stats,rgamma)
-importFrom(stats,rnorm)
-importFrom(stats,rt)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(stats,var)
+importFrom(stats,
+  cor,
+  dnorm,
+  median,
+  na.omit,
+  pbinom,
+  pchisq,
+  pf,
+  pnorm,
+  pt,
+  ptukey,
+  qbeta,
+  qchisq,
+  qf,
+  qnorm,
+  qt,
+  qtukey,
+  quantile,
+  rgamma,
+  rnorm,
+  rt,
+  runif,
+  sd,
+  var
+)
 importFrom(utils,combn)

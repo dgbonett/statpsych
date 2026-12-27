@@ -50,7 +50,7 @@ https://dgbonett.sites.ucsc.edu/*.
 ``` r
 test.prop(76, 100, .6)
 #>  Estimate      z       p
-#>   0.00156 3.1639 0.00156
+#>      0.76 3.1639 0.00156
 
 # Should return:
 # Estimate      z       p

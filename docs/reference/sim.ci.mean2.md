@@ -72,8 +72,8 @@ Returns a 1-row matrix. The columns are:
 ``` r
 sim.ci.mean2(.05, 30, 25, 1.5, 1, 1, 1000)
 #>                              Coverage Lower Error Upper Error Ave CI Width
-#> Equal Variances Assumed:        0.934       0.026       0.040      1.34483
-#> Equal Variances Not Assumed:    0.946       0.019       0.035      1.40174
+#> Equal Variances Assumed:        0.936       0.025       0.039     1.345047
+#> Equal Variances Not Assumed:    0.948       0.018       0.034     1.402013
 
 # Should return (within sampling error):
 #                              Coverage Lower Error Upper Error Ave CI Width
@@ -82,8 +82,8 @@ sim.ci.mean2(.05, 30, 25, 1.5, 1, 1, 1000)
 
 sim.ci.mean2(.05, 30, 25, 1.5, 4, 5, 1000)
 #>                              Coverage Lower Error Upper Error Ave CI Width
-#> Equal Variances Assumed:        0.937       0.049       0.014     1.351246
-#> Equal Variances Not Assumed:    0.942       0.048       0.010     1.408630
+#> Equal Variances Assumed:        0.945       0.040       0.015     1.350897
+#> Equal Variances Not Assumed:    0.944       0.044       0.012     1.408311
 
 # Should return (within sampling error):
 #                              Coverage Lower Error Upper Error Ave CI Width

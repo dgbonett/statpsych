@@ -1,3 +1,27 @@
+statpsych version 2.1.0 (Release date: 2026/12/xx)
+===========
+
+Changes:
+
+* New functions:
+    * trials.ci.mean -- Computes sample size for a mean confidence interval with a given number of measurement trials
+    * trials.ci.mean2 -- Computes sample size for a 2-group mean difference confidence interval with a given number of measurement trials
+    * trials.ci.mean.ps -- Computes sample size for a paired-sample mean difference confidence interval with a given number of measurement trials
+    * trials.ci.lc.mean.bs -- Computes sample size for between-subjects mean linear contrast confidence interval with a given number of measurement trials
+    * trials.ci.lc.mean.ws -- Computes sample size for within-subjects mean linear contrast confidence interval with a given number of measurement trials
+    * trials.test.mean -- Computes sample size for a test of a mean with a given number of measurement trials
+    * trials.test.mean2 -- Computes sample size for a test of a 2-group mean difference with a given number of measurement trials
+    * trials.test.mean.ps -- Computes sample size for a test of a paired-sample mean difference with a given number of measurement trials
+    * trials.test.lc.mean.bs -- Computes sample size for a test of a between-subjects mean linear contrast with a given number of measurement trials
+    * trials.test.lc.mean.ws -- Computes sample size for a test of a within-subjects mean linear contrast with a given number of measurement trials
+    * ci.var -- Computes two-sided or one-sided confidence limits for a one-group variance, a pooled variance, or a residual variance (this function will soon replace the ci.var.upper function)
+    * size.ci.mean2.prior -- Computes sample size for a two-group mean difference confidence interval using a pooled variance planning value from a prior study
+    * size.ci.prop2.prior -- Computes sample size for a two-group proportion difference confidence interval using proportion planning values from a prior study
+* Changes
+    * size.test.slope -- the null hypothesis value is now assumed to be zero and is no longer an input parameter
+    * test.prop -- a bug (introduced in version 2.0) in the displayed estimated proportion has been corrected 
+
+
 statpsych version 2.0.0 (Release date: 2026/07/15)
 ===========
 

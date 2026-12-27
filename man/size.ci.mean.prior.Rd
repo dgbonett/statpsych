@@ -29,18 +29,16 @@ width in the planned study will depend on the value of the estimated
 variance in the planned study. An estimated variance from a prior study
 can be used to compute an upper prediction limit for the estimated variance
 in the planned study. The upper prediction limit is then used as the variance
-planning value. The probability that the 1 - alpha1 confidence interval
+planning value. The probability that the 1-alpha1 confidence interval
 in the planned study will have a width that is less than the desired width
-is approximately 1 - alpha2 where alpha1 and alpha2 are specified values.
-
+is approximately 1-alpha2 where alpha1 and alpha2 are specified values.
 This sample size approach assumes that the population variance in the
 prior study is very similar to the population variance in the planned
-study. If an estimated variance from a prior study is not available,
-the researcher must use expert opinion to guess the value of the variance
-that will be observed in the planned study. The \link[statpsych]{size.ci.mean}
-function uses a variance planning value that is based on expert opinion
-regarding the likely value of the variance estimate that will be observed
-in the planned study.
+study.
+
+The similar \link[statpsych]{size.ci.mean} function uses a variance
+planning value that is a subjective estimate of the variance estimate that
+will be observed in the planned study.
 
 For more details, see Section 1.31 of Bonett (2021, Volume 1)
 }

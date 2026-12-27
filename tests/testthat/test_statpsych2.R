@@ -314,7 +314,8 @@ test_that("size.ci.lc.ancova returns valid numeric", {
 test_that("size.test.slope returns valid numeric", {
   
   x <- c(2, 5, 8)
-  res <- size.test.slope(.05, .9, 31.1, x, .75, 0)
+  res <- size.test.slope(.05, .9, 31.1, x, .75)
+#  res <- size.test.slope(.05, .9, 31.1, x, .75, 0)
   
   testthat::expect_equal(class(res), c("matrix", "array"))
   testthat::expect_equal(res[[1,1]], 100)

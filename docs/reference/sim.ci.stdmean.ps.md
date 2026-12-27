@@ -80,8 +80,8 @@ Returns a 1-row matrix. The columns are:
 ``` r
 sim.ci.stdmean.ps(.05, 20, 1.5, .8, 4, 4, .5, 2000)
 #>                         Coverage Lower Error Upper Error Ave CI Width   Ave Est
-#> Unweighted Standardizer   0.9115      0.0505      0.0380    0.7382356 0.5197404
-#> Level 1 Standardizer      0.9440      0.0305      0.0255    0.9335999 0.5058330
+#> Unweighted Standardizer   0.9045      0.0520      0.0435    0.7362511 0.5168338
+#> Level 1 Standardizer      0.9395      0.0325      0.0280    0.9328871 0.5022656
 
 # Should return (within sampling error):
 #                         Coverage Lower Error Upper Error Ave CI Width   Ave Est

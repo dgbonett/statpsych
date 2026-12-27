@@ -841,3 +841,99 @@
         Power
        0.7383
 
+# trials.ci.mean returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                37
+
+# trials.ci.mean2 returns valid matrix
+
+    Code
+      res
+    Output
+       n1 n2
+       50 50
+
+# trials.ci.mean.ps returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                29
+
+# trials.ci.lc.mean.bs returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size per group
+                          26
+
+# trials.ci.lc.mean.ws returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                30
+
+# trials.test.mean returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                20
+
+# trials.test.mean2 returns valid matrix
+
+    Code
+      res
+    Output
+       n1 n2
+       29 29
+
+# trials.test.mean.ps returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                17
+
+# trials.test.lc.mean.bs returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size per group
+                          24
+
+# trials.test.lc.mean.ws returns valid matrix
+
+    Code
+      res
+    Output
+       Sample size
+                29
+
+# ci.var returns valid matrix
+
+    Code
+      res
+    Output
+             LL      UL
+       11.54915 20.2756
+
+# size.ci.mean2.prior returns valid matrix
+
+    Code
+      res
+    Output
+       n1 n2
+       38 38
+

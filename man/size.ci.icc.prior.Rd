@@ -12,7 +12,7 @@ size.ci.icc.prior(alpha1, alpha2, cor0, n0, r, w)
 
 \item{alpha2}{alpha level for the 1-alpha2 prediction interval}
 
-\item{cor0}{estimated correlation in prior study}
+\item{cor0}{estimated intraclass correlation in prior study}
 
 \item{n0}{sample size in prior study}
 
@@ -32,20 +32,17 @@ value of the estimated intraclass correlation in the planned study. An
 estimated intraclass correlation from a prior study can be used to compute
 a lower prediction limit for the estimated intraclass correlation in the
 planned study, which is then used as a planning value in the sample size
-analysis. The probability that the 1 - alpha1 confidence interval
-in the planned study will have a width that is less than the desired width
-is approximately 1 - alpha2 where alpha1 and alpha2 are specified values.
+analysis. The probability that the 1-alpha1 confidence interval for the
+population intraclass correlation in the planned study will have a width
+that is less than the desired width is approximately 1-alpha2 where alpha1
+and alpha2 are specified values. This sample size approach assumes that the
+population intraclass correlation that was estimated in the prior study is
+very similar to the population intraclass correlation that will be estimated
+in the planned study.
 
-This sample size approach assumes that the population intraclass correlation
-that was estimated in the prior study is very similar to the population
-intraclass correlation that will be estimated in the planned study. If
-an estimated intraclass correlation from a prior study is not available, the
-researcher must use expert opinion to guess the value of the intraclass
-correlation that will be observed in the planned study. The
-\link[statpsych]{size.ci.icc} function uses an intraclass correlation
-planning value that is based on expert opinion regarding the likely value
-of the intraclass correlation estimate that will be observed in the planned
-study.
+The similar \link[statpsych]{size.ci.icc} function uses a correlation
+planning value that is a subjective estimate of the intraclass correlation
+estimate that will be observed in the planned study.
 }
 \examples{
 size.ci.icc.prior(.05, .10, .674, 50, 3, .2)

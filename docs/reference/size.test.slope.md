@@ -13,7 +13,7 @@ For more details, see Section 1.25 of Bonett (2021, Volume 2)
 ## Usage
 
 ``` r
-size.test.slope(alpha, pow, evar, x, slope, h)
+size.test.slope(alpha, pow, evar, x, es)
 ```
 
 ## Arguments
@@ -34,13 +34,9 @@ size.test.slope(alpha, pow, evar, x, slope, h)
 
   vector of x values of the quantitative factor
 
-- slope:
+- es:
 
-  planning value of slope
-
-- h:
-
-  null hypothesis value of slope
+  planning value of slope minus null hypothesis value
 
 ## Value
 
@@ -55,7 +51,7 @@ https://dgbonett.sites.ucsc.edu/*.
 
 ``` r
 x <- c(2, 5, 8)
-size.test.slope(.05, .9, 31.1, x, .75, 0)
+size.test.slope(.05, .9, 31.1, x, .75)
 #>  Total sample size
 #>                100
 

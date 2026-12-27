@@ -8,7 +8,7 @@ in the semTools package.
 
 For population excess kurtosis values greater than 0, the sample
 kurtosis values tend to be smaller than the specified population values
-because of their bias. The bias can be substanital for large excess
+because of their bias. The bias can be substantial for large excess
 kurtosis values even in large samples.
 
 ## Usage
@@ -72,19 +72,19 @@ Returns n pairs of y and x scores
 ``` r
 random.yx.nonnormal(10, 50, 20, 4, 2, .5, .75, 3, 4, .5, 1)
 #>       y    x
-#> 1  45.9 17.6
-#> 2  47.8 19.6
-#> 3  46.9 17.8
-#> 4  49.3 16.5
-#> 5  42.9 19.0
-#> 6  49.4 20.2
-#> 7  43.0 16.5
-#> 8  44.7 17.2
-#> 9  53.7 19.1
-#> 10 47.1 18.9
+#> 1  47.5 18.9
+#> 2  42.8 16.5
+#> 3  47.2 19.5
+#> 4  52.0 19.8
+#> 5  39.4 16.2
+#> 6  52.4 20.9
+#> 7  52.6 21.0
+#> 8  47.3 18.6
+#> 9  49.7 19.4
+#> 10 46.9 17.2
 
 # Should return:
-#    y    x
+#       y    x
 # 1  47.3 18.8
 # 2  52.0 20.3
 # 3  51.3 22.3
